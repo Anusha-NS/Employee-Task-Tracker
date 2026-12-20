@@ -1,0 +1,29 @@
+.global-loader {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    pointer-events: none;
+}
+
+.global-loader.visible {
+    display: flex;
+}
+
+.loader-spinner {
+    width: 44px;
+    height: 44px;
+    border: 4px solid rgba(2, 30, 74, 0.2);
+    border-top-color: var(--primary-blue);
+    border-radius: 50%;
+    animation: globalSpin 0.75s linear infinite;
+}
+
+@keyframes globalSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
