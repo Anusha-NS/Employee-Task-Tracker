@@ -13,7 +13,6 @@ public class DashboardController {
 
     @GetMapping("/dashboard")
     public String dashboard(Model model) {
-        model.addAttribute("pageTitle", "Employee Task Tracker");
         model.addAttribute("activePage", "dashboard");
         model.addAttribute("apiBaseUrl", apiBaseUrl);
         return "dashboard";

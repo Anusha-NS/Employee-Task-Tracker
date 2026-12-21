@@ -16,7 +16,6 @@ public class TaskPageController {
 
     @GetMapping
     public String myTasks(Model model) {
-        model.addAttribute("pageTitle", "Employee Task Tracker");
         model.addAttribute("activePage", "tasks");
         model.addAttribute("apiBaseUrl", apiBaseUrl);
         return "my-tasks";
@@ -24,7 +23,6 @@ public class TaskPageController {
 
     @GetMapping("/add")
     public String addTaskPage(Model model) {
-        model.addAttribute("pageTitle", "Employee Task Tracker");
         model.addAttribute("activePage", "add-task");
         model.addAttribute("apiBaseUrl", apiBaseUrl);
         return "add-task";
@@ -32,7 +30,6 @@ public class TaskPageController {
 
     @GetMapping("/edit/{id}")
     public String editTaskPage(@PathVariable String id, Model model) {
-        model.addAttribute("pageTitle", "Employee Task Tracker");
         model.addAttribute("activePage", "tasks");
         model.addAttribute("taskId", id);
         model.addAttribute("apiBaseUrl", apiBaseUrl);

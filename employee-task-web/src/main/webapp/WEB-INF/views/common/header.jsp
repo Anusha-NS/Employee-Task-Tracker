@@ -10,7 +10,7 @@
             </svg>
         </button>
         <span class="topbar-accent" aria-hidden="true"></span>
-        <h1 class="topbar-title"><c:out value="${pageTitle}" default="Employee Task Tracker"/></h1>
+        <h1 class="topbar-title">Employee Task Tracker</h1>
     </div>
 
     <div class="topbar-right">

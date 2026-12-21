@@ -16,9 +16,8 @@
 </head>
 <body class="login-body"
       data-logout="${param.logout}"
-      data-expired="${param.expired}"
-      data-registered="${param.registered}"
-      data-error="${param.error}">
+      data-expired="${param.expired}" 
+      data-registered="${param.registered}">
 
 <div class="login-wave-top" aria-hidden="true"></div>
 <div class="login-wave-bottom" aria-hidden="true"></div>

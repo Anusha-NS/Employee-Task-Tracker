@@ -11,7 +11,6 @@
     <title>Dashboard - Employee Task Tracker</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/common.css?v=${assetVersion}">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/dashboard.css?v=${assetVersion}">
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/task.css?v=${assetVersion}">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/loader.css?v=${assetVersion}">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/alerts.css?v=${assetVersion}">
 </head>
@@ -97,87 +96,6 @@
                     </div>
                 </article>
             </section>
-
-            <section class="card">
-                <div class="card-header">
-                    <h3 class="card-title">My Tasks</h3>
-                    <div class="card-header-actions">
-                        <div class="search-pill">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                                <circle cx="11" cy="11" r="7"></circle>
-                                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-                            </svg>
-                            <input type="search" id="dashboardSearchInput" placeholder="Search tasks...">
-                        </div>
-                        <a href="${pageContext.request.contextPath}/tasks/add" class="btn btn-primary">
-                            + Add New Task
-                        </a>
-                    </div>
-                </div>
-
-                <div class="status-pills" id="dashboardStatusPills" role="tablist" aria-label="Filter recent tasks">
-                    <button type="button" class="pill-btn active" data-status="ALL">All (<span id="pillAllCount">0</span>)</button>
-                    <button type="button" class="pill-btn" data-status="Pending">Pending (<span id="pillPendingCount">0</span>)</button>
-                    <button type="button" class="pill-btn" data-status="In Progress">In Progress (<span id="pillProgressCount">0</span>)</button>
-                    <button type="button" class="pill-btn" data-status="Completed">Completed (<span id="pillCompletedCount">0</span>)</button>
-                </div>
-
-                <div class="datatable-top-bar">
-                    <div class="entries-control">
-                        <label for="dashboardPageSizeSelect">Show</label>
-                        <select id="dashboardPageSizeSelect" class="entries-select" aria-label="Number of entries to show">
-                            <option value="5" selected>5</option>
-                            <option value="10">10</option>
-                            <option value="30">30</option>
-                            <option value="50">50</option>
-                            <option value="ALL">All</option>
-                        </select>
-                        <span>entries</span>
-                    </div>
-                    <button type="button" class="btn btn-excel btn-sm" id="dashboardExportExcelBtn">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                            <line x1="9" y1="13" x2="15" y2="19"></line>
-                            <line x1="15" y1="13" x2="9" y2="19"></line>
-                        </svg>
-                        <span>Export Excel</span>
-                    </button>
-                </div>
-
-                <div class="table-responsive">
-                    <table class="data-table themed-table" id="dashboardTasksTable">
-                        <thead>
-                        <tr class="table-header-row">
-                            <th>Sl.No</th>
-                            <th>Actions</th>
-                            <th>Task Title</th>
-                            <th>Description</th>
-                            <th>Due Date</th>
-                            <th>Status</th>
-                        </tr>
-                        <tr class="table-search-row">
-                            <th></th>
-                            <th></th>
-                            <th><input type="text" class="col-search-input dashboard-col-search" data-col="title" aria-label="Search Task Title"></th>
-                            <th><input type="text" class="col-search-input dashboard-col-search" data-col="description" aria-label="Search Description"></th>
-                            <th><input type="text" class="col-search-input dashboard-col-search" data-col="dueDate" aria-label="Search Due Date"></th>
-                            <th><input type="text" class="col-search-input dashboard-col-search" data-col="status" aria-label="Search Status"></th>
-                        </tr>
-                        </thead>
-                        <tbody id="recentTasksTableBody">
-                        <tr>
-                            <td colspan="6" class="empty-cell">Loading recent tasks...</td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="pagination-bar" id="dashboardPaginationBar">
-                    <span class="pagination-info" id="dashboardPaginationInfo"></span>
-                    <div class="pagination-controls" id="dashboardPaginationControls" aria-label="Table pagination"></div>
-                </div>
-            </section>
         </main>
 
         <jsp:include page="/WEB-INF/views/common/footer.jsp"/>
@@ -186,7 +104,6 @@
 
 <jsp:include page="/WEB-INF/views/common/loader.jsp"/>
 <jsp:include page="/WEB-INF/views/common/alert.jsp"/>
-<jsp:include page="/WEB-INF/views/common/confirmation.jsp"/>
 
 <script src="${pageContext.request.contextPath}/js/loader.js?v=${assetVersion}"></script>
 <script src="${pageContext.request.contextPath}/js/alerts.js?v=${assetVersion}"></script>

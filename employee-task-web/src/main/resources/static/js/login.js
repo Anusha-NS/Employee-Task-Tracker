@@ -18,8 +18,6 @@
             window.showSuccess("You have been logged out successfully.");
         } else if (body.dataset.expired === "true") {
             window.showWarning("Your session has expired. Please sign in again.");
-        } else if (body.dataset.error === "denied") {
-            window.showError("Access denied. Please sign in to continue.");
         }
 
         if (toggleBtn && passwordInput) {
