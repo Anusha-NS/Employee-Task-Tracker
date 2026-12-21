@@ -1,6 +1,7 @@
 package com.employee.tasktracker.config;
 
-import com.employee.tasktracker.service.EmployeeService;
+import com.employee.tasktracker.implementation.EmployeeImplementation;
+import com.employee.tasktracker.interfaces.EmployeeInterface;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -43,14 +44,18 @@ import java.util.Map;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    private final EmployeeService employeeService;
+    private final EmployeeInterface employeeService;
+    private final EmployeeImplementation employeeUserDetailsService;
     private final ObjectMapper objectMapper;
 
     @Value("${app.cors.allowed-origins:http://localhost:8080}")
     private String allowedOrigins;
 
-    public SecurityConfig(EmployeeService employeeService, ObjectMapper objectMapper) {
+    public SecurityConfig(EmployeeInterface employeeService,
+                          EmployeeImplementation employeeUserDetailsService,
+                          ObjectMapper objectMapper) {
         this.employeeService = employeeService;
+        this.employeeUserDetailsService = employeeUserDetailsService;
         this.objectMapper = objectMapper;
     }
 
@@ -62,7 +67,7 @@ public class SecurityConfig {
     @Bean
     public DaoAuthenticationProvider authenticationProvider(PasswordEncoder passwordEncoder) {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
-        provider.setUserDetailsService(employeeService);
+        provider.setUserDetailsService(employeeUserDetailsService);
         provider.setPasswordEncoder(passwordEncoder);
         return provider;
     }

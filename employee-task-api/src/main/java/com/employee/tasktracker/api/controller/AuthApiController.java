@@ -1,7 +1,7 @@
 package com.employee.tasktracker.api.controller;
 
+import com.employee.tasktracker.interfaces.EmployeeInterface;
 import com.employee.tasktracker.model.Employee;
-import com.employee.tasktracker.service.EmployeeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
@@ -37,12 +37,12 @@ public class AuthApiController {
 
     private final AuthenticationManager authenticationManager;
     private final SecurityContextRepository securityContextRepository;
-    private final EmployeeService employeeService;
+    private final EmployeeInterface employeeService;
     private final PasswordEncoder passwordEncoder;
 
     public AuthApiController(AuthenticationManager authenticationManager,
                              SecurityContextRepository securityContextRepository,
-                             EmployeeService employeeService,
+                             EmployeeInterface employeeService,
                              PasswordEncoder passwordEncoder) {
         this.authenticationManager = authenticationManager;
         this.securityContextRepository = securityContextRepository;

@@ -1,10 +1,10 @@
 package com.employee.tasktracker.api.controller;
 
 import com.employee.tasktracker.enums.TaskStatus;
+import com.employee.tasktracker.interfaces.EmployeeInterface;
+import com.employee.tasktracker.interfaces.TaskInterface;
 import com.employee.tasktracker.model.Employee;
 import com.employee.tasktracker.model.Task;
-import com.employee.tasktracker.service.EmployeeService;
-import com.employee.tasktracker.service.TaskService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -33,10 +33,10 @@ public class TaskApiController {
 
     private static final Logger logger = LoggerFactory.getLogger(TaskApiController.class);
 
-    private final TaskService taskService;
-    private final EmployeeService employeeService;
+    private final TaskInterface taskService;
+    private final EmployeeInterface employeeService;
 
-    public TaskApiController(TaskService taskService, EmployeeService employeeService) {
+    public TaskApiController(TaskInterface taskService, EmployeeInterface employeeService) {
         this.taskService = taskService;
         this.employeeService = employeeService;
     }

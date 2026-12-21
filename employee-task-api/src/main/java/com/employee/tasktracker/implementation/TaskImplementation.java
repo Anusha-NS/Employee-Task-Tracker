@@ -1,23 +1,25 @@
-package com.employee.tasktracker.service;
+package com.employee.tasktracker.implementation;
 
 import com.employee.tasktracker.enums.TaskStatus;
+import com.employee.tasktracker.interfaces.TaskInterface;
 import com.employee.tasktracker.model.Task;
 import com.employee.tasktracker.repository.TaskRepository;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-@Service
-public class TaskService {
+@Component
+public class TaskImplementation implements TaskInterface {
 
     private final TaskRepository taskRepository;
 
-    public TaskService(TaskRepository taskRepository) {
+    public TaskImplementation(TaskRepository taskRepository) {
         this.taskRepository = taskRepository;
     }
 
+    @Override
     public Task createTask(Task task, String employeeId) {
         validateTaskInput(task);
 
@@ -35,6 +37,7 @@ public class TaskService {
         return taskRepository.save(newTask);
     }
 
+    @Override
     public List<Task> getTasksForEmployee(String employeeId, String statusFilter, String searchQuery) {
         List<Task> tasks;
 
@@ -48,18 +51,17 @@ public class TaskService {
         if (searchQuery != null && !searchQuery.isBlank()) {
             String query = searchQuery.trim().toLowerCase();
             tasks = tasks.stream()
-                    .filter(task -> {
-                        boolean titleMatch = task.getTitle() != null && task.getTitle().toLowerCase().contains(query);
-                        boolean descMatch = task.getDescription() != null && task.getDescription().toLowerCase().contains(query);
-                        boolean idMatch = task.getId() != null && task.getId().toLowerCase().contains(query);
-                        return titleMatch || descMatch || idMatch;
-                    })
+                    .filter(task ->
+                            (task.getTitle() != null && task.getTitle().toLowerCase().contains(query))
+                            || (task.getDescription() != null && task.getDescription().toLowerCase().contains(query))
+                            || (task.getId() != null && task.getId().toLowerCase().contains(query)))
                     .toList();
         }
 
         return tasks;
     }
 
+    @Override
     public Task getTaskByIdForEmployee(String taskId, String employeeId) {
         if (taskId == null || taskId.isBlank()) {
             throw new IllegalArgumentException("Task ID is required.");
@@ -68,6 +70,7 @@ public class TaskService {
                 .orElseThrow(() -> new NoSuchElementException("Task not found or access denied."));
     }
 
+    @Override
     public Task updateTask(String taskId, Task updatedData, String employeeId) {
         validateTaskInput(updatedData);
 
@@ -81,6 +84,7 @@ public class TaskService {
         return taskRepository.save(existing);
     }
 
+    @Override
     public Task updateTaskStatus(String taskId, TaskStatus status, String employeeId) {
         if (status == null) {
             throw new IllegalArgumentException("Task status is required.");
@@ -91,6 +95,7 @@ public class TaskService {
         return taskRepository.save(existing);
     }
 
+    @Override
     public void deleteTask(String taskId, String employeeId) {
         Task existing = getTaskByIdForEmployee(taskId, employeeId);
         taskRepository.delete(existing);

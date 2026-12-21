@@ -1,9 +1,9 @@
 package com.employee.tasktracker.api.controller;
 
+import com.employee.tasktracker.interfaces.DashboardInterface;
+import com.employee.tasktracker.interfaces.EmployeeInterface;
 import com.employee.tasktracker.model.Employee;
 import com.employee.tasktracker.model.Task;
-import com.employee.tasktracker.service.DashboardService;
-import com.employee.tasktracker.service.EmployeeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -28,10 +28,10 @@ public class DashboardApiController {
 
     private static final Logger logger = LoggerFactory.getLogger(DashboardApiController.class);
 
-    private final DashboardService dashboardService;
-    private final EmployeeService employeeService;
+    private final DashboardInterface dashboardService;
+    private final EmployeeInterface employeeService;
 
-    public DashboardApiController(DashboardService dashboardService, EmployeeService employeeService) {
+    public DashboardApiController(DashboardInterface dashboardService, EmployeeInterface employeeService) {
         this.dashboardService = dashboardService;
         this.employeeService = employeeService;
     }
