@@ -24,9 +24,12 @@ The project is split into two separate projects: a standalone REST API backend a
 - Swagger UI for testing REST APIs.
 
 ## Screenshots
-### Register Page
 
-![Login Page](screenshots/register.png)
+## Screenshots
+
+### Registration Page
+
+![Registration Page](screenshots/register.png)
 
 ### Login Page
 
@@ -36,13 +39,13 @@ The project is split into two separate projects: a standalone REST API backend a
 
 ![Dashboard](screenshots/dashboard.png)
 
-### My Tasks
-
-![My Tasks](screenshots/my-tasks.png)
-
 ### Add Task
 
 ![Add Task](screenshots/add-task.png)
+
+### My Tasks
+
+![My Tasks](screenshots/my-tasks.png)
 
 ## Demo Video
 
