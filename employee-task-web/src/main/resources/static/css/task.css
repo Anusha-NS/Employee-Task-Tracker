@@ -1,3 +1,7 @@
+/*
+ * Task pages styles: filter row, DataTable (sticky navy header, column search,
+ * thin vertical scrollbar, pagination), 2-column Add/Edit forms, and delete confirmation modal.
+ */
 .search-pill {
     display: flex;
     align-items: center;
@@ -298,9 +302,20 @@
     white-space: nowrap;
 }
 
-.status-pending { background: var(--pending-bg); color: #B86B00; }
-.status-in-progress { background: var(--progress-bg); color: #021E4A; }
-.status-completed { background: var(--completed-bg); color: #137A47; }
+.status-pending {
+    background: var(--pending-bg);
+    color: #B86B00;
+}
+
+.status-in-progress {
+    background: var(--progress-bg);
+    color: #021E4A;
+}
+
+.status-completed {
+    background: var(--completed-bg);
+    color: #137A47;
+}
 
 .action-group {
     display: inline-flex;
@@ -513,6 +528,7 @@
         opacity: 0;
         transform: translateY(-16px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);

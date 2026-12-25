@@ -1,3 +1,7 @@
+/**
+ * Reusable toast notification system (stays open until dismissed with the close button)
+ * and top-positioned custom confirmation modal (replaces browser alert/confirm dialogs).
+ */
 (function () {
     "use strict";
 
@@ -76,6 +80,7 @@
     function showWarning(message) { showToast("warning", message); }
     function showInfo(message) { showToast("info", message); }
 
+    // Shared confirmation modal state (prevents accidental double clicks while deleting).
     let activeConfirmCallback = null;
     let confirmBusy = false;
 

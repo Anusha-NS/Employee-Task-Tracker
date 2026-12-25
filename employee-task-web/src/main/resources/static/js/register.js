@@ -1,3 +1,7 @@
+/**
+ * Handles new employee registration form validation, password visibility toggle,
+ * and POST /api/auth/register before redirecting back to the login page.
+ */
 (function () {
     "use strict";
 

@@ -40,6 +40,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Configures Spring Security for session-based employee authentication,
+ * BCrypt password hashing, CORS for the JSP frontend, and cookie-based CSRF protection.
+ */
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -59,11 +63,13 @@ public class SecurityConfig {
         this.objectMapper = objectMapper;
     }
 
+    /** BCrypt encoder used to hash passwords before saving and verify them on login. */
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    /** Connects our MongoDB-backed UserDetailsService with BCrypt password verification. */
     @Bean
     public DaoAuthenticationProvider authenticationProvider(PasswordEncoder passwordEncoder) {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
@@ -87,6 +93,7 @@ public class SecurityConfig {
         return args -> employeeService.initializeDefaultEmployee(passwordEncoder);
     }
 
+    /** Allows the standalone MVC/JSP frontend (port 8080) to call this API with session cookies. */
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
@@ -107,6 +114,7 @@ public class SecurityConfig {
         return source;
     }
 
+    /** Defines public vs. authenticated routes, CSRF rules, session handling, and JSON error responses. */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
                                                    DaoAuthenticationProvider authenticationProvider,
@@ -169,6 +177,7 @@ public class SecurityConfig {
         response.getWriter().write(objectMapper.writeValueAsString(body));
     }
 
+    /** Ensures the CSRF token is exposed in the X-XSRF-TOKEN header for the frontend Fetch client. */
     private static class CsrfCookieFilter extends OncePerRequestFilter {
         @Override
         protected void doFilterInternal(HttpServletRequest request,

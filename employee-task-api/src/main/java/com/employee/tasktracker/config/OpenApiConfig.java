@@ -9,6 +9,9 @@ import org.springframework.context.annotation.Configuration;
 
 import java.util.List;
 
+/**
+ * Configures Swagger UI / OpenAPI 3 documentation metadata and API grouping tags.
+ */
 @Configuration
 public class OpenApiConfig {
 
@@ -25,7 +28,7 @@ public class OpenApiConfig {
                 .tags(List.of(
                         new Tag().name("Authentication APIs").description("Employee login, logout, and current session APIs."),
                         new Tag().name("Task Management APIs").description("Create, view, update, change status, and delete employee tasks."),
-                        new Tag().name("Dashboard APIs").description("Task summary statistics and recent tasks.")
+                        new Tag().name("Dashboard APIs").description("Task summary statistics.")
                 ));
     }
 }

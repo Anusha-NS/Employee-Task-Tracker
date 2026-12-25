@@ -1,3 +1,6 @@
+/*
+ * Minimal centered spinner-only global loading indicator (no backdrop or text).
+ */
 .global-loader {
     position: fixed;
     inset: 0;

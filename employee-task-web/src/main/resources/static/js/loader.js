@@ -1,3 +1,8 @@
+/**
+ * Global loading spinner controller shared across all JSP pages.
+ * Tracks overlapping API calls with a counter and delays display slightly (120ms)
+ * so very fast requests do not flicker on screen.
+ */
 (function () {
     "use strict";
 
@@ -70,6 +75,7 @@
         }
     }
 
+    // Reset loader if the user navigates back via the browser's back-forward cache.
     window.addEventListener("pageshow", forceHideLoader);
 
     window.showLoader = showLoader;

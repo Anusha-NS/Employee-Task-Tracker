@@ -10,6 +10,10 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+/**
+ * Implements task validation, CRUD operations, filtering, and ownership enforcement.
+ * Every operation uses the authenticated employeeId from the session so users only access their own tasks.
+ */
 @Component
 public class TaskImplementation implements TaskInterface {
 
@@ -19,6 +23,7 @@ public class TaskImplementation implements TaskInterface {
         this.taskRepository = taskRepository;
     }
 
+    /** Creates a new task, ignoring any untrusted employeeId sent by the client. */
     @Override
     public Task createTask(Task task, String employeeId) {
         validateTaskInput(task);
@@ -37,6 +42,7 @@ public class TaskImplementation implements TaskInterface {
         return taskRepository.save(newTask);
     }
 
+    /** Loads tasks for an employee filtered by optional status and case-insensitive search text. */
     @Override
     public List<Task> getTasksForEmployee(String employeeId, String statusFilter, String searchQuery) {
         List<Task> tasks;
@@ -61,6 +67,7 @@ public class TaskImplementation implements TaskInterface {
         return tasks;
     }
 
+    /** Verifies the task exists and belongs to the requesting employee. */
     @Override
     public Task getTaskByIdForEmployee(String taskId, String employeeId) {
         if (taskId == null || taskId.isBlank()) {
@@ -101,6 +108,7 @@ public class TaskImplementation implements TaskInterface {
         taskRepository.delete(existing);
     }
 
+    /** Validates common required fields (title, description length, and due date). */
     private void validateTaskInput(Task task) {
         if (task == null) {
             throw new IllegalArgumentException("Task details are required.");

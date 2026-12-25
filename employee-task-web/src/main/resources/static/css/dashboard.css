@@ -1,3 +1,7 @@
+/*
+ * Application shell styles: navy sidebar, white topbar, user profile modal,
+ * centered 2-per-row KPI summary cards, and compact footer.
+ */
 .app-layout {
     display: flex;
     min-height: 100vh;

@@ -3,6 +3,10 @@ package com.employee.tasktracker.enums;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
+/**
+ * Allowed workflow statuses for a task.
+ * Uses display labels (e.g. "In Progress") when converting to and from JSON.
+ */
 public enum TaskStatus {
     PENDING("Pending"),
     IN_PROGRESS("In Progress"),
@@ -14,11 +18,13 @@ public enum TaskStatus {
         this.displayName = displayName;
     }
 
+    /** Serializes the enum as its readable display label in JSON responses. */
     @JsonValue
     public String getDisplayName() {
         return displayName;
     }
 
+    /** Accepts either the enum name (e.g. "IN_PROGRESS") or display label ("In Progress"). */
     @JsonCreator
     public static TaskStatus fromValue(String value) {
         if (value == null || value.isBlank()) {

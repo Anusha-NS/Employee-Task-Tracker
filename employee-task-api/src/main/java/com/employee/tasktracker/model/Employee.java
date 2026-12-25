@@ -9,6 +9,10 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
 
+/**
+ * MongoDB document representing an employee account in the "Employee" collection.
+ * No role field is used because all authenticated employees have equal access to their own tasks.
+ */
 @Document(collection = "Employee")
 public class Employee {
 
@@ -17,11 +21,13 @@ public class Employee {
 
     private String employeeName;
 
+    /** Unique email used as the login username. */
     @NotBlank(message = "Email address is required")
     @Email(message = "Please enter a valid email address")
     @Indexed(unique = true)
     private String email;
 
+    /** BCrypt-hashed password; accepted on input but never returned in JSON responses. */
     @NotBlank(message = "Password is required")
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;

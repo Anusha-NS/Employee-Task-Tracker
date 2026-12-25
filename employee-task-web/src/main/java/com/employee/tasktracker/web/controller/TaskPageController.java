@@ -7,6 +7,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+/**
+ * MVC controller for task-related JSP pages (list, add, and edit).
+ * Contains no business or database logic; task operations are handled via REST APIs in task.js.
+ */
 @Controller
 @RequestMapping("/tasks")
 public class TaskPageController {

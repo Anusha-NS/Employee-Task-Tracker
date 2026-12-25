@@ -5,6 +5,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+/**
+ * MVC controller that renders the dashboard JSP page.
+ * Data loading is performed asynchronously by dashboard.js via REST APIs.
+ */
 @Controller
 public class DashboardController {
 

@@ -28,6 +28,10 @@ import org.springframework.web.bind.annotation.*;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * REST controller handling employee registration, login, logout, and current session profile.
+ * All endpoints return a consistent JSON structure: { success, message, data }.
+ */
 @RestController
 @RequestMapping("/api/auth")
 @Tag(name = "Authentication APIs", description = "Employee registration, login, logout, and current session APIs.")
@@ -121,10 +125,12 @@ public class AuthApiController {
                 return buildResponse(HttpStatus.BAD_REQUEST, false, "Email address and password are required.", null);
             }
 
+            // Verify email & password via Spring Security (calls EmployeeImplementation + BCrypt).
             UsernamePasswordAuthenticationToken authToken =
                     new UsernamePasswordAuthenticationToken(email.trim(), password);
             Authentication authentication = authenticationManager.authenticate(authToken);
 
+            // Prevent session fixation by rotating the session ID after successful login.
             HttpSession oldSession = request.getSession(false);
             if (oldSession != null) {
                 request.changeSessionId();
@@ -132,6 +138,7 @@ public class AuthApiController {
                 request.getSession(true);
             }
 
+            // Persist the authenticated context into the server-side HTTP session.
             SecurityContext context = SecurityContextHolder.createEmptyContext();
             context.setAuthentication(authentication);
             SecurityContextHolder.setContext(context);
@@ -185,6 +192,7 @@ public class AuthApiController {
         }
     }
 
+    /** Builds a safe employee response map without ever exposing the password field. */
     private Map<String, Object> buildSafeEmployeeData(Employee employee) {
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("id", employee.getId());
@@ -194,6 +202,7 @@ public class AuthApiController {
         return data;
     }
 
+    /** Formats all API responses into a consistent { success, message, data } payload. */
     private ResponseEntity<Map<String, Object>> buildResponse(HttpStatus status, boolean success, String message, Object data) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("success", success);

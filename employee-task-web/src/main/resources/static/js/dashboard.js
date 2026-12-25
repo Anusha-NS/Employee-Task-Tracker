@@ -1,3 +1,7 @@
+/**
+ * Loads today's date badge and live task KPI counts (Total, Pending, In Progress, Completed)
+ * from GET /api/dashboard/summary on the Dashboard page.
+ */
 (function () {
     "use strict";
 

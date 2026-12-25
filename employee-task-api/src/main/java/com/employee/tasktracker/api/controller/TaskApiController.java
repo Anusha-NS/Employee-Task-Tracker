@@ -26,6 +26,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
+/**
+ * REST controller for creating, viewing, updating, changing status, and deleting tasks.
+ * All endpoints resolve the current employee from the session and enforce task ownership.
+ */
 @RestController
 @RequestMapping("/api/tasks")
 @Tag(name = "Task Management APIs", description = "Create, view, update, change status, and delete employee tasks.")
@@ -256,6 +260,7 @@ public class TaskApiController {
         }
     }
 
+    /** Formats all API responses into a consistent { success, message, data } payload. */
     private ResponseEntity<Map<String, Object>> buildResponse(HttpStatus status, boolean success, String message, Object data) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("success", success);

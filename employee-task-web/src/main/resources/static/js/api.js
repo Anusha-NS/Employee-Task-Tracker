@@ -1,8 +1,16 @@
+/**
+ * Shared frontend API helper used across all pages:
+ * - Reads context path and backend API base URL from JSP <meta> tags
+ * - Attaches session cookies and CSRF token header (X-XSRF-TOKEN)
+ * - Shows/hides the global loader around every API call using try-finally
+ * - Handles profile modal events, logout, date formatting, and Excel (CSV) export
+ */
 (function () {
     "use strict";
 
     let cachedCsrfToken = null;
 
+    /** Reads the app context path ("" on embedded Tomcat, "/app-name" on external Tomcat). */
     function getContextPath() {
         const meta = document.querySelector("meta[name='context-path']");
         return meta ? (meta.getAttribute("content") || "") : "";
@@ -24,6 +32,7 @@
         return getCookie("XSRF-TOKEN") || cachedCsrfToken;
     }
 
+    /** Executes a Fetch API request with loader, CSRF header, and 401 session-expired handling. */
     async function apiRequest(endpoint, options) {
         const opts = Object.assign({
             method: "GET",
@@ -280,6 +289,7 @@
         loadHeaderEmployeeInfo();
     });
 
+    /** Exports the currently filtered task array to an Excel-friendly UTF-8 CSV file. */
     function exportTasksToExcel(tasks, filename) {
         if (!Array.isArray(tasks) || tasks.length === 0) {
             window.showWarning("No tasks available to export.");

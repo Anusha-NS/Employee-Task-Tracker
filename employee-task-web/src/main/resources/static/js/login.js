@@ -1,3 +1,7 @@
+/**
+ * Handles employee login page validation, password show/hide toggle,
+ * status toast messages (registered/logout/expired), and POST /api/auth/login.
+ */
 (function () {
     "use strict";
 

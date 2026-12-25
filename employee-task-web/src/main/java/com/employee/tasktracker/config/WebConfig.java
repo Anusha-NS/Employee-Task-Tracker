@@ -4,6 +4,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+/**
+ * Maps static CSS, JavaScript, and image URLs to classpath resources under src/main/resources/static.
+ */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 

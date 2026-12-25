@@ -5,6 +5,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+/**
+ * MVC controller for public authentication pages (login and register).
+ * Passes only the API base URL so frontend JavaScript can call the backend API server.
+ */
 @Controller
 public class LoginController {
 

@@ -1,3 +1,7 @@
+/*
+ * Global base styles, theme color variables (#021E4A navy),
+ * reusable buttons, cards, form inputs, and custom themed dropdowns.
+ */
 :root {
     --primary-blue: #021E4A;
     --primary-blue-hover: #0B2D66;

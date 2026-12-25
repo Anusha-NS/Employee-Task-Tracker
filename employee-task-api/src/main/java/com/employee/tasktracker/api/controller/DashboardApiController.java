@@ -3,7 +3,6 @@ package com.employee.tasktracker.api.controller;
 import com.employee.tasktracker.interfaces.DashboardInterface;
 import com.employee.tasktracker.interfaces.EmployeeInterface;
 import com.employee.tasktracker.model.Employee;
-import com.employee.tasktracker.model.Task;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -18,12 +17,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 
+/**
+ * REST controller providing dashboard task summary counts for the logged-in employee.
+ */
 @RestController
 @RequestMapping("/api/dashboard")
-@Tag(name = "Dashboard APIs", description = "Task summary statistics and recent tasks.")
+@Tag(name = "Dashboard APIs", description = "Task summary statistics.")
 public class DashboardApiController {
 
     private static final Logger logger = LoggerFactory.getLogger(DashboardApiController.class);
@@ -55,25 +56,7 @@ public class DashboardApiController {
         }
     }
 
-    @GetMapping("/recent-tasks")
-    @Operation(summary = "Recent Tasks", description = "Returns the 5 most recently created tasks for the logged-in employee.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Recent tasks retrieved successfully"),
-            @ApiResponse(responseCode = "401", description = "Authentication required")
-    })
-    public ResponseEntity<Map<String, Object>> getRecentTasks(Authentication authentication) {
-        try {
-            Employee employee = employeeService.getAuthenticatedEmployee(authentication);
-            List<Task> recentTasks = dashboardService.getRecentTasks(employee.getId());
-            return buildResponse(HttpStatus.OK, true, "Recent tasks loaded successfully.", recentTasks);
-        } catch (IllegalStateException ex) {
-            return buildResponse(HttpStatus.UNAUTHORIZED, false, ex.getMessage(), null);
-        } catch (Exception ex) {
-            logger.error("Error loading recent tasks: {}", ex.getMessage());
-            return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, false, "Unable to load recent tasks.", null);
-        }
-    }
-
+    /** Formats all API responses into a consistent { success, message, data } payload. */
     private ResponseEntity<Map<String, Object>> buildResponse(HttpStatus status, boolean success, String message, Object data) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("success", success);

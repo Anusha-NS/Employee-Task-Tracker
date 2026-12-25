@@ -17,6 +17,10 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDateTime;
 import java.util.Collections;
 
+/**
+ * Implements employee account management and Spring Security's UserDetailsService
+ * so login checks credentials directly against the MongoDB Employee collection.
+ */
 @Component
 public class EmployeeImplementation implements EmployeeInterface, UserDetailsService {
 
@@ -37,6 +41,7 @@ public class EmployeeImplementation implements EmployeeInterface, UserDetailsSer
         this.employeeRepository = employeeRepository;
     }
 
+    /** Called automatically by Spring Security during login to load user credentials. */
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         if (email == null || email.isBlank()) {
@@ -46,6 +51,7 @@ public class EmployeeImplementation implements EmployeeInterface, UserDetailsSer
         Employee employee = employeeRepository.findByEmailIgnoreCase(email.trim())
                 .orElseThrow(() -> new UsernameNotFoundException("Invalid email or password."));
 
+    /** Always returns empty authorities because this app does not use role-based access. */
         return User.builder()
                 .username(employee.getEmail())
                 .password(employee.getPassword())
@@ -53,6 +59,7 @@ public class EmployeeImplementation implements EmployeeInterface, UserDetailsSer
                 .build();
     }
 
+    /** Resolves the logged-in Employee entity from the current Spring Security Authentication. */
     @Override
     public Employee getAuthenticatedEmployee(Authentication authentication) {
         if (authentication == null || !authentication.isAuthenticated()) {
@@ -62,6 +69,7 @@ public class EmployeeImplementation implements EmployeeInterface, UserDetailsSer
                 .orElseThrow(() -> new IllegalStateException("Authenticated employee record not found."));
     }
 
+    /** Validates registration input, rejects duplicate emails, and stores a BCrypt password hash. */
     @Override
     public Employee registerEmployee(String employeeName, String email, String password, PasswordEncoder passwordEncoder) {
         if (employeeName == null || employeeName.trim().isEmpty()) {
@@ -90,6 +98,7 @@ public class EmployeeImplementation implements EmployeeInterface, UserDetailsSer
         return employeeRepository.save(employee);
     }
 
+    /** Safely seeds the initial employee account on application startup if missing. */
     @Override
     public void initializeDefaultEmployee(PasswordEncoder passwordEncoder) {
         try {

@@ -1,3 +1,6 @@
+/*
+ * Split-screen layout styles shared by Login (login.jsp) and Register (register.jsp).
+ */
 .login-body {
     background: #FFFFFF;
     min-height: 100vh;

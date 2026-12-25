@@ -13,6 +13,10 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/**
+ * MongoDB document representing a task in the "Task" collection.
+ * Indexed by employeeId and createdAt for fast retrieval of an employee's latest tasks.
+ */
 @Document(collection = "Task")
 @CompoundIndex(name = "employee_created_idx", def = "{'employeeId': 1, 'createdAt': -1}")
 public class Task {
@@ -20,6 +24,7 @@ public class Task {
     @Id
     private String id;
 
+    /** Links this task to its owner in the Employee collection (set from the session on the server). */
     @Indexed
     private String employeeId;
 

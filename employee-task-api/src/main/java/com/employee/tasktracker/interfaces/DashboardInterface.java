@@ -1,13 +1,12 @@
 package com.employee.tasktracker.interfaces;
 
-import com.employee.tasktracker.model.Task;
-
-import java.util.List;
 import java.util.Map;
 
+/**
+ * Business contract for dashboard task statistics.
+ */
 public interface DashboardInterface {
 
+    /** Computes total, pending, in-progress, and completed task counts for an employee. */
     Map<String, Object> getSummary(String employeeId);
-
-    List<Task> getRecentTasks(String employeeId);
 }

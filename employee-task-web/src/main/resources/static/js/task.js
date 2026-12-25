@@ -1,3 +1,9 @@
+/**
+ * Powers the three task pages based on body[data-task-page]:
+ * - "list": filter row (Status, Reset, View), DataTable column search, pagination, Excel export, delete modal
+ * - "add":  form validation and POST /api/tasks
+ * - "edit": loads existing task details and submits PUT /api/tasks/{id}
+ */
 (function () {
     "use strict";
 
@@ -55,6 +61,7 @@
         return valid;
     }
 
+    /** Filters loadedTasks locally using all non-empty column search inputs. */
     function applyColumnFilters() {
         const searchInputs = document.querySelectorAll(".col-search-input");
         const activeFilters = {};
@@ -83,6 +90,7 @@
         renderTasksTable();
     }
 
+    /** Renders < 1 2 3 > numbered pagination controls and entry range text. */
     function renderPagination() {
         const infoEl = document.getElementById("paginationInfo");
         const controlsEl = document.getElementById("paginationControls");
